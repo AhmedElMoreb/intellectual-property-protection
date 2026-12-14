@@ -91,7 +91,7 @@
     .media-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 3 / 4;
       background: #010409;
     }
 
@@ -194,9 +194,8 @@
   <div id="legal-toast">⚠️ تنبيه قانوني: هذا المحتوى محمي بحقوق الملكية الفكرية لأحمد المرعب. يُمنع النسخ أو الحفظ.</div>
 
   <script>
-    const DRIVE_IMAGES = [
-      { id: "PUT_GOOGLE_DRIVE_FILE_ID_1", title: "صورة محمية — أحمد المرعب" },
-      { id: "PUT_GOOGLE_DRIVE_FILE_ID_2", title: "صورة محمية — أحمد المرعب" }
+    const GALLERY_IMAGES = [
+      { src: "images/ahmed-elmoreb.webp", title: "أحمد المرعب" }
     ];
 
     const gallery = document.getElementById("gallery");
@@ -211,12 +210,12 @@
       }, 3500);
     }
 
-    DRIVE_IMAGES.forEach((item) => {
+    GALLERY_IMAGES.forEach((item) => {
       const card = document.createElement("article");
       card.className = "card";
       card.innerHTML = `
         <div class="media-box">
-          <img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(item.id)}&sz=w1000" alt="${item.title}" draggable="false" />
+          <img src="${item.src}" alt="${item.title}" draggable="false" />
           <div class="shield"></div>
         </div>
         <div class="caption">
